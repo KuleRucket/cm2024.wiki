@@ -22,6 +22,7 @@ Then when a battery is inserted it will switch to something like:
 00 3C 05 05 00 08 78 78 78 78 78 78 78 78 78 78
 78 73 26 0D 0A
 ```
+78 is a filler value for no data
 
 So far I have figured out the following:
 
@@ -47,7 +48,20 @@ So far I have figured out the following:
 | 20 | Unknown |
 | 21 | Unknown |
 | 22 | SD Slot status |
-
+| 23 | Unknown |
+| 24 | Unknown |
+| 25 | Unknown |
+| 26 | Unknown |
+| 27 | Unknown |
+| 28 | Unknown |
+| 29 | Unknown |
+| 30 | Unknown |
+| 31 | Unknown |
+| 32 | Unknown |
+| 33 | Unknown |
+| 34 - 35 | CRC16 / MODBUS |
+| 36 | Always 0D - \r |
+| 37 | Always 0A - \n |
 
 ## "DAT" Message
 
