@@ -42,6 +42,11 @@ So far I have figured out the following:
 | 14 | Selected discharge rate (see discharge table) |
 | 15 - 16 | Selected capacity in mAh in units of 1. Little Endian |
 | 17 | SD card status (see table) |
+| 18 | Cool time in minutes |
+| 19 | Unknown |
+| 20 | Unknown |
+| 21 | Unknown |
+| 22 | SD Slot status |
 
 
 ## "DAT" Message
@@ -113,9 +118,22 @@ The values are interpreted differently depending on the chemistry
 | 05 | 625mA |
 | 06 | 750mA |
 
-### SD status
+### SD card state
 | Value | Description |
 | -- | -- |
 | 00 | SD off |
 | 01 | Unknown |
 | 02 | On / Ready |
+
+### SD slot state
+| Value | Description |
+| -- | -- |
+| 00 | NO CARD |
+| 01 | Unknown |
+| 02 | Unknown |
+| 03 | Unknown |
+| 04 | Unknown |
+| 05 | Unknown |
+| 06 | Unknown |
+| 07 | Inserted |
+| 08 | Ready|
