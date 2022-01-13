@@ -189,7 +189,9 @@ This is a set of common enumerated values which appear in various messages.
 | 01 | NiHM/Cd |
 | 02 | NiZn |
 
-## Program
+## Program select / state
+For selection, only up to 06 is used. The rest shows the state which could be no setup/error/complete
+
 | Value | Description |
 | -- | -- |
 | 00 | None / slot empty |
