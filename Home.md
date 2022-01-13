@@ -70,11 +70,12 @@ So far I have figured out the following:
 | 01 - 02 | Sequence Counter going from 0x0000 to 0x0257 (0-599) and resetting |
 | 03 | Slot number (see slot table) |
 | 04 | Chemistry (see chemistry table)  |
-| 04 | Unknown flag - either 0 or 1 |
-| 05 | Program state - always the same as the next value (in 06) unless the program finishes and then it's 0B |
-| 06 | Program (see program table) |
-| 07 | Unknown |
-| 08 - 09 | Sequence Counter going from 0x0000 to 0x0257 (0-599) in increments of 13 - Little Endian |
+| 05 | Unknown flag - either 0 or 1 |
+| 06 | Program state - always the same as the next value (in 06) unless the program finishes and then it's 0B |
+| 07 | Program (see program table) |
+| 08 | Activity Step (see activity table) |
+
+| 09 - 10 | Sequence Counter going from 0x0000 to 0x0257 (0-599) in increments of 13 - Little Endian |
 | 10 | Slot awaiting setup (see slot table) |
 | 11 | Chemistry selected (See chemistry table) |
 | 12 | Program selected (See program table) |
@@ -142,6 +143,17 @@ TBW
 | 09 | Unknown |
 | 0A | Error |
 | 0B | Complete |
+
+## Activity Step
+| Value | Description |
+| -- | -- |
+| 00 | Idle |
+| 01 | Charging |
+| 02 | Discharging |
+| 03 | Ready |
+| 04 | Unknown |
+| 05 | Cool Down |
+| 06 | Error |
 
 ## Charge current
 | Value | Description |
