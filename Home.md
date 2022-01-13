@@ -92,7 +92,27 @@ So far I have figured out the following:
 | 36 - 37 | Carriage return - always 0D 0A (i.e. \r\n) |
 
 # Control
-TBW
+Control messages are send from the PC software to the device. These messages are always 13 bytes long and look like this:
+```
+02 00 00 00 00 00 00 00 00 00 01 9D 69
+```
+The first byte is always the command type as follows:
+
+| Value | Command |
+| -- | -- |
+| 01 | Start program |
+| 02 | Cancel |
+| 03 | Set LCD brightness |
+
+## Start Program
+When the CM2024 SUP message has values in 10 to 18, the charger is indicating that it is ready to receive the start command. In the windows software, this makes the slot blue allowing you to fill out the fields.
+
+
+
+
+
+
+
 
 # Common
 This is a set of common enumerated values which appear in various messages.
