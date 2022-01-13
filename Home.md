@@ -116,6 +116,7 @@ The first byte is always the command type as follows:
 | 01 | Start program |
 | 02 | Cancel |
 | 03 | Set LCD brightness |
+| 04 | Release SD Card |
 
 ## Start Program
 When the CM2024 SUP message has values in 10 to 18, the charger is indicating that it is ready to receive the start command. In the windows software, this makes the slot blue allowing you to fill out the fields. You cannot choose which slot to start, you can only start the one that the device tells you is ready in the CM2024 SUP message.
@@ -153,6 +154,17 @@ When the CM2024 SUP message has values in 10 to 18, the charger is indicating th
 | 02 - 09 | Not used (00) |
 | 10 | Unknown - Always 01 for all commands |
 | 11 - 12 | CRC16 TBC - see start command |
+
+## Release SD Card
+I guess this just unmounts the card
+
+| Offset | Description |
+| -- | -- |
+| 01 | Always 04 for this command |
+| 02 - 09 | Not used (00) |
+| 10 | Unknown - Always 01 for all commands |
+| 11 - 12 | CRC16 TBC - see start command |
+
 
 # Common
 This is a set of common enumerated values which appear in various messages.
