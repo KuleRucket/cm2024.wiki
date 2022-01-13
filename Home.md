@@ -59,11 +59,48 @@ So far I have figured out the following:
 | 31 | Unknown |
 | 32 | Unknown |
 | 33 | Unknown |
-| 34 - 35 | CRC16 / MODBUS |
+| 34 - 35 | Unknown - likely a CRC16 |
 | 36 | Always 0D - \r |
 | 37 | Always 0A - \n |
 
 ## "DAT" Message
+
+| Offset | Description |
+| -- | -- |
+| 01 - 02 | Sequence Counter going from 0x0000 to 0x0257 (0-599) and resetting |
+| 03 | Slot number (see slot table) |
+| 04 | Chemistry (see chemistry table)  |
+| 04 | Unknown flag - either 0 or 1 |
+| 05 | Program state - always the same as the next value (in 06) unless the program finishes and then it's 0B |
+| 06 | Program (see program table) |
+| 07 | Unknown |
+| 08 - 09 | Sequence Counter going from 0x0000 to 0x0257 (0-599) in increments of 13 - Little Endian |
+| 10 | Slot awaiting setup (see slot table) |
+| 11 | Chemistry selected (See chemistry table) |
+| 12 | Program selected (See program table) |
+| 13 | Selected maximum charge current (applicable for NiHM/Cd only) (see charge current table) |
+| 14 | Selected discharge rate (see discharge table) |
+| 15 - 16 | Selected capacity in mAh in units of 1. Little Endian |
+| 17 | SD card status (see table) |
+| 18 | Cool time in minutes |
+| 19 | Unknown |
+| 20 | Unknown |
+| 21 | Unknown |
+| 22 | SD Slot status |
+| 23 | Unknown |
+| 24 | Unknown |
+| 25 | Unknown |
+| 26 | Unknown |
+| 27 | Unknown |
+| 28 | Unknown |
+| 29 | Unknown |
+| 30 | Unknown |
+| 31 | Unknown |
+| 32 | Unknown |
+| 33 | Unknown |
+| 34 - 35 | Unknown - likely a CRC16 |
+| 36 | Always 0D - \r |
+| 37 | Always 0A - \n |
 
 # Control
 TBW
@@ -93,12 +130,18 @@ TBW
 ## Program
 | Value | Description |
 | -- | -- |
+| 00 | None / slot empty |
 | 01 | Recharge |
 | 02 | Discharge |
 | 03 | Procharge |
 | 04 | Cycle |
 | 05 | Alive |
 | 06 | Maximize |
+| 07 | No setup |
+| 08 | Unknown |
+| 09 | Unknown |
+| 0A | Error |
+| 0B | Complete |
 
 ## Charge current
 | Value | Description |
