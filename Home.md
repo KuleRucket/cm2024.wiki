@@ -1,3 +1,5 @@
+This page provides all of the information I have figured out about the serial interface. The interface supports both monitoring and control operations.
+
 # Serial interface settings
 TBW
 
@@ -35,13 +37,13 @@ So far I have figured out the following:
 | 05 | Unknown |
 | 06 | Unknown |
 | 07 | Unknown |
-| 08 - 09 | Sequence Counter going from 0x0000 to 0x0257 (0-599) in increments of 13 - Little Endian |
+| 08 - 09 | Sequence Counter going from 0x0000 to 0x0257 (0-599) in increments of 13 - little endian |
 | 10 | Slot awaiting setup (see slot table) |
 | 11 | Chemistry selected (See chemistry table) |
 | 12 | Program selected (See program table) |
 | 13 | Selected maximum charge current (applicable for NiHM/Cd only) (see charge current table) |
 | 14 | Selected discharge rate (see discharge table) |
-| 15 - 16 | Selected capacity in mAh in units of 1. Little Endian |
+| 15 - 16 | Selected capacity in mAh - little endian |
 | 17 | SD card status (see table) |
 | 18 | Cool time in minutes |
 | 19 | Unknown |
@@ -77,14 +79,14 @@ Then the rest:
 
 | Offset | Description |
 | -- | -- |
-| 01 - 02 | Sequence Counter going from 0x0000 to 0x0257 (0-599) and resetting - big endian |
+| 01 - 02 | Sequence Counter going from 0x0000 to 0x0257 (0-599) and resetting (big endian) |
 | 03 | Slot number (see slot table) |
 | 04 | Chemistry (see chemistry table)  |
 | 05 | Unknown flag - either 0 or 1 |
 | 06 | Program state - always the same as the next value (in 06) unless the program finishes and then it's 0B |
 | 07 | Program (see program table) |
 | 08 | Activity Step (see activity table) |
-| 09 - 10 | Time in minutes - big endian. When Ready, this will stop. |
+| 09 - 10 | Time in minutes (big endian). When Ready, this will stop. |
 | 11 - 12 | Voltage in units of 0.001 (big endian). e.g. 5F 07 = 1.887 |
 | 13 - 14 | Current in units of 0.001 (big endian). E.g. 17 02 = 0.535 |
 | 15 - 18 | C-CAP  stored in units of 0.01 (big endian)  |
@@ -95,7 +97,7 @@ Then the rest:
 | 26 | Unknown |
 | 27 | Unknown |
 | 28 | Pause time in minutes. Windows software allows increments of 30 mins so not sure if other values supported |
-| 29 - 30 | Battery capacity in mAh - big endian |
+| 29 - 30 | Battery capacity in mAh (big endian) |
 | 31 | Discharge rate (see discharge rate table) |
 | 32 | Unknown - Sometimes the same as previous value in 31 so it’s related |
 | 33 | Unknown |
