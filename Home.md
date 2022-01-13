@@ -8,7 +8,7 @@ There are two kinds of monitoring messages received from the device. There is a 
 
 First a message like this will arrive
 ```
-43 4D 32 30 32 34 20 53 55 50                      CM2024 SUP
+43 4D 32 30 32 34 20 53 55 50 (ASCII: CM2024 SUP)
 ```
 Followed by another fixed length message like this:
 ```
@@ -63,6 +63,17 @@ So far I have figured out the following:
 | 36 - 37 | Always 0D 0A - \r\n |
 
 ## "DAT" Message
+As the SUP message,
+First you get this:
+```
+43 4D 32 30 32 34 20 44 41 54 (ASCII: CM2024 DAT)
+```
+Then the rest:
+```
+02 57 03 02 01 06 06 01 05 01 5F 07 39 00 3B 84
+00 00 6D 77 00 00 06 00 00 00 0D 3C 00 00 01 01
+01 DD 79 0D 0A
+```
 
 | Offset | Description |
 | -- | -- |
@@ -92,7 +103,7 @@ So far I have figured out the following:
 | 36 - 37 | Carriage return - always 0D 0A (i.e. \r\n) |
 
 # Control
-Control messages are send from the PC software to the device. These messages are always 13 bytes long and look like this:
+Control messages are send from the PC software to the device. These messages are always 13 bytes long. Not all commands use all of the bytes so any unused values are set to 00. The control messages look like this:
 ```
 02 00 00 00 00 00 00 00 00 00 01 9D 69
 ```
@@ -107,12 +118,20 @@ The first byte is always the command type as follows:
 ## Start Program
 When the CM2024 SUP message has values in 10 to 18, the charger is indicating that it is ready to receive the start command. In the windows software, this makes the slot blue allowing you to fill out the fields.
 
+| Offset | Description |
+| -- | -- |
+| 01 | Always 01 for start command |
+| 02 | Selected program (as program table, only 01 to 06) not sure what happen if you send e.g. 07 |
+| 03 | Selected Chemistry |
+| 04 - 05 | Selected Charge capacity in mAh* (little endian) |
+| 06 | Selected charge current maximum (NiHM/Cd only) as table |
+| 07 | Selected discharge current (as table) |
+| 08 | SD Recording on/off (as SD recording table) |
+| 09 | Always 00, probably not used by command |
+| 10 | Unknown - Always 01 for all commands |
+| 11 - 12 | TBC - always returns a value close the what would be CRC-16/MODBUS, but is always different. Need to figure this out. |
 
-
-
-
-
-
+*: When setting the value in the UI, the encoded value is always a bit higher. E.g. set 20,000 and the value is 4E 6E (20,078). I'm not sure why so needs testing
 
 # Common
 This is a set of common enumerated values which appear in various messages.
@@ -167,7 +186,7 @@ This is a set of common enumerated values which appear in various messages.
 ## Charge current
 | Value | Description |
 | -- | -- |
-| 00 | Not Applicable (NiZn) |
+| 00 | Auto (this is always used for NiZn) |
 | 01 | 500mA |
 | 02 | 1000mA |
 | 03 | 1500mA |
@@ -202,6 +221,13 @@ The values are interpreted differently depending on the chemistry
 | 00 | SD off |
 | 01 | Unknown |
 | 02 | On / Ready |
+
+### SD recording state (per slot). Probably the same meaning as above
+| Value | Description |
+| -- | -- |
+| 00 | off |
+| 01 | Unknown |
+| 02 | on |
 
 ### SD slot state
 | Value | Description |
