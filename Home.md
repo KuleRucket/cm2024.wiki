@@ -215,21 +215,21 @@ The values are interpreted differently depending on the chemistry
 | 05 | 625mA |
 | 06 | 750mA |
 
-### SD card state
+## SD card state
 | Value | Description |
 | -- | -- |
 | 00 | SD off |
 | 01 | Unknown |
 | 02 | On / Ready |
 
-### SD recording state (per slot). Probably the same meaning as above
+## SD recording state (per slot). Probably the same meaning as above
 | Value | Description |
 | -- | -- |
 | 00 | off |
 | 01 | Unknown |
 | 02 | on |
 
-### SD slot state
+## SD slot state
 | Value | Description |
 | -- | -- |
 | 00 | NO CARD |
