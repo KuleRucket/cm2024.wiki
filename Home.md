@@ -2,7 +2,9 @@
 TBW
 
 # Monitoring
-There are two kinds of monitoring messages recieved from the device. There is a "CM2024 SUP" message every second which seems to be an overall status and is used to indicate that a battery is ready to charge (and possibly other things I am yet to figure out). The second type of message returns the status of each slot independently.
+There are two kinds of monitoring messages received from the device. There is a "CM2024 SUP" message every second which seems to be an overall status and is used to indicate that a battery is ready to charge (and possibly other things I am yet to figure out). The second type of message is a "CM2024 DAT" which returns the status of each slot independently.
+
+## "SUP" Message
 
 First a message like this will arrive
 ```
@@ -31,13 +33,21 @@ So far I have figured out the following:
 | 04 | Unknown |
 | 05 | Unknown |
 | 06 | Unknown |
-| 07 - 08 | Sequence Counter going from 0x0000 to 0x0257 (0-599) in increments of 13 |
-| 09 | Slot awaiting setup (see slot table) |
-| 10 | Chemistry selected (See chemistry table) |
-| 11 | Program selected (See program table) |
-| 12 | Selected maximum charge current (applicable for NiHM/Cd only) (see charge current table) |
+| 07 | Unknown |
+| 08 - 09 | Sequence Counter going from 0x0000 to 0x0257 (0-599) in increments of 13 - Little Endian |
+| 10 | Slot awaiting setup (see slot table) |
+| 11 | Chemistry selected (See chemistry table) |
+| 12 | Program selected (See program table) |
+| 13 | Selected maximum charge current (applicable for NiHM/Cd only) (see charge current table) |
+| 14 | Selected discharge rate (see discharge table) |
+| 15 - 16 | Selected capacity in mAh in units of 1. Little Endian |
+| 17 | SD card status (see table) |
+
+
+## "DAT" Message
 
 # Control
+TBW
 
 # Common
 
@@ -103,4 +113,9 @@ The values are interpreted differently depending on the chemistry
 | 05 | 625mA |
 | 06 | 750mA |
 
-
+### SD status
+| Value | Description |
+| -- | -- |
+| 00 | SD off |
+| 01 | Unknown |
+| 02 | On / Ready |
