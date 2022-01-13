@@ -116,11 +116,11 @@ The first byte is always the command type as follows:
 | 03 | Set LCD brightness |
 
 ## Start Program
-When the CM2024 SUP message has values in 10 to 18, the charger is indicating that it is ready to receive the start command. In the windows software, this makes the slot blue allowing you to fill out the fields.
+When the CM2024 SUP message has values in 10 to 18, the charger is indicating that it is ready to receive the start command. In the windows software, this makes the slot blue allowing you to fill out the fields. You cannot choose which slot to start, you can only start the one that the device tells you is ready in the CM2024 SUP message.
 
 | Offset | Description |
 | -- | -- |
-| 01 | Always 01 for start command |
+| 01 | Always 01 for this command |
 | 02 | Selected program (as program table, only 01 to 06) not sure what happen if you send e.g. 07 |
 | 03 | Selected Chemistry |
 | 04 - 05 | Selected Charge capacity in mAh* (little endian) |
@@ -132,6 +132,25 @@ When the CM2024 SUP message has values in 10 to 18, the charger is indicating th
 | 11 - 12 | TBC - always returns a value close the what would be CRC-16/MODBUS, but is always different. Need to figure this out. |
 
 *: When setting the value in the UI, the encoded value is always a bit higher. E.g. set 20,000 and the value is 4E 6E (20,078). I'm not sure why so needs testing
+
+## Cancel
+
+| Offset | Description |
+| -- | -- |
+| 01 | Always 02 for this command |
+| 02 | Slot to cancel (see slots table) |
+| 03 - 09 | Not used (00) |
+| 10 | Unknown - Always 01 for all commands |
+| 11 - 12 | CRC16 TBC - see start command |
+
+## Set LCD brightness
+
+| Offset | Description |
+| -- | -- |
+| 01 | Always 03 for this command |
+| 02 - 09 | Not used (00) |
+| 10 | Unknown - Always 01 for all commands |
+| 11 - 12 | CRC16 TBC - see start command |
 
 # Common
 This is a set of common enumerated values which appear in various messages.
