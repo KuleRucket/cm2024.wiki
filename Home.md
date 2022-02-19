@@ -1,7 +1,7 @@
 This page provides all of the information I have figured out about the serial interface. The interface supports both monitoring and control operations.
 
 # Serial interface settings
-TBW
+57600 8N1 | NOR 
 
 # Monitoring
 There are two kinds of monitoring messages received from the device. There is a "CM2024 SUP" message every second which seems to be an overall status and is used to indicate that a battery is ready to charge (and possibly other things I am yet to figure out). The second type of message is a "CM2024 DAT" which returns the status of each slot independently.
