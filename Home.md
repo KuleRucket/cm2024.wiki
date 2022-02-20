@@ -79,7 +79,7 @@ Then the rest:
 
 | Byte | Description |
 | -- | -- |
-| 01 - 02 | Sequence Counter going from 0x0000 to 0x0257 (0-599) and resetting (big endian) |
+| 01 - 02 | Sequence Counter going from 0x0000 to 0x0257 (0-599) and resetting (little endian) |
 | 03 | Slot number (see slot table) |
 | 04 | Chemistry (see chemistry table)  |
 | 05 | Unknown flag - either 0 or 1 |
