@@ -28,7 +28,7 @@ Then when a battery is inserted it will switch to something like:
 
 So far I have figured out the following:
 
-| Offset | Description |
+| Byte | Description |
 | -- | -- |
 | 01 | Unknown |
 | 02 | Unknown |
@@ -77,7 +77,7 @@ Then the rest:
 01 DD 79 0D 0A
 ```
 
-| Offset | Description |
+| Byte | Description |
 | -- | -- |
 | 01 - 02 | Sequence Counter going from 0x0000 to 0x0257 (0-599) and resetting (big endian) |
 | 03 | Slot number (see slot table) |
